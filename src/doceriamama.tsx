@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, ScrollRestoration } from 'react-router';
 import { rotas } from './caminhos';
+import { BoloCapa } from './bolo-capa';
 import { BolosEmDestaque } from './bolos-em-destaque';
 import { Instagram, LinkBotao, Marca, WhatsApp } from './componentes';
 import { marca } from './conteudo';
-import { fotos } from './imagens';
 import { Maysinha } from './maysinha';
 import { TextoLiquido } from './texto-liquido';
 
@@ -81,13 +81,11 @@ export function LandingMama() {
           <div className="mama-capa-texto">
             <h1>Bolos de festa feitos sob encomenda, com <em className="capa-amor">amor</em> em cada detalhe</h1>
             <p>“{marca.slogan}.” Bolos decorados para aniversários, mesversários, batizados e celebrações especiais.</p>
-            <div className="actions">
-              <WhatsApp>Pedir pelo WhatsApp</WhatsApp>
-              <LinkBotao to={rotas.catalogo} variante="outline">Ver catálogo</LinkBotao>
-            </div>
           </div>
-          <div className="mama-capa-moldura">
-            <img className="mama-capa-foto" {...fotos.capa} width={1440} height={1919} fetchPriority="high" />
+          <BoloCapa />
+          <div className="actions mama-capa-acoes">
+            <WhatsApp>Pedir pelo WhatsApp</WhatsApp>
+            <LinkBotao to={rotas.catalogo} variante="outline">Ver catálogo</LinkBotao>
           </div>
         </div>
       </section>

@@ -65,8 +65,17 @@
     radial-gradient(ellipse at 65% 5%, #f3c4d7b3, transparent 58%),
     linear-gradient(115deg, #fff8f1, #f5dfeb);
 }
-.mama-capa-grid { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: clamp(1.5rem, 4vw, 4.25rem); padding-block: clamp(2.25rem, 5vw, 4.8rem); }
-.mama-capa-texto { min-width: 0; }
+.mama-capa-grid {
+  display: grid;
+  grid-template-areas: '. bolo' 'texto bolo' 'acoes bolo' '. bolo';
+  grid-template-columns: 1.08fr 1fr;
+  grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(1.5rem, 4vw, 4.25rem);
+  padding-block: clamp(2.25rem, 5vw, 4.8rem);
+}
+.mama-capa-texto { grid-area: texto; min-width: 0; }
+.mama-capa-acoes { grid-area: acoes; }
 .mama-capa h1 { font-size: clamp(2.5rem, 4.1vw, 4.5rem); font-weight: 575; line-height: 1.02; letter-spacing: -.043em; text-wrap: balance; }
 .mama-capa h1 em { font-weight: 545; }
 .mama-capa-texto p { max-width: 32rem; margin-top: 1.05rem; color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.14rem); }
@@ -84,23 +93,56 @@
   68% { transform: translateY(0) scale(1.02, .96); }
   84% { transform: translateY(-.065em) scale(1); }
 }
-.mama-capa-moldura {
-  --canto-moldura: clamp(2.5rem, 6vw, 5rem);
-  padding: .65rem;
-  border: 1px solid #fffdf9dd;
-  border-radius: var(--canto-moldura) 1.55rem var(--canto-moldura) 1.55rem;
-  background: linear-gradient(135deg, #fffdfaaf, #ffffff38);
-  box-shadow: 0 1.2rem 3.2rem #68405a24, inset 0 1px 0 #fffdf9d9;
-  backdrop-filter: blur(18px);
-}
-.mama-capa-foto {
-  width: 100%;
-  height: auto;
+.mama-bolo-palco {
+  grid-area: bolo;
+  position: relative;
+  isolation: isolate;
   aspect-ratio: 1.16;
-  object-fit: cover;
-  object-position: center 56%;
-  border-radius: calc(var(--canto-moldura) - .65rem) .9rem calc(var(--canto-moldura) - .65rem) .9rem;
+  overflow: clip;
+  background: radial-gradient(ellipse at 50% 42%, #fffcf7b3, #ffedf126 54%, transparent 72%);
 }
+.mama-bolo-palco::before, .mama-bolo-palco::after {
+  position: absolute;
+  content: '';
+  pointer-events: none;
+}
+.mama-bolo-palco::before {
+  inset: 74% 18% 10%;
+  background: radial-gradient(ellipse, #782f553d, transparent 69%);
+}
+.mama-bolo-palco::after {
+  inset: 73% 8% 11%;
+  border: 1px solid #9f547039;
+  border-width: 0 0 1px;
+  border-radius: 50%;
+}
+.mama-bolo-poster, .mama-bolo-tela {
+  position: absolute;
+  z-index: 1;
+  transition: opacity 220ms ease;
+}
+.mama-bolo-poster {
+  inset: 5% 10% auto;
+  width: 80%;
+  height: 78%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.mama-bolo-tela {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.mama-bolo-palco[data-cena] .mama-bolo-poster { opacity: 0; }
+.mama-bolo-palco[data-cena] .mama-bolo-tela {
+  opacity: 1;
+  pointer-events: auto;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.mama-bolo-palco[data-cena] .mama-bolo-tela[data-arrastando] { cursor: grabbing; }
 
 .transicao-trabalho {
   overflow: clip;
@@ -316,8 +358,8 @@
 .whatsapp-flutuante .icone-social { width: 1.8rem; height: 1.8rem; }
 
 @media (max-width: 50.625rem) {
-  .mama-capa-grid { gap: clamp(1rem, 3.5vw, 2rem); }
-  .mama-capa-foto { aspect-ratio: 1; }
+  .mama-capa-grid { column-gap: clamp(1rem, 3.5vw, 2rem); }
+  .mama-bolo-palco { aspect-ratio: 1; }
   .destaques-trilha {
     display: flex;
     overflow-x: auto;
@@ -401,12 +443,19 @@
 }
 
 @media (max-width: 40rem) {
-  .mama-capa-grid { grid-template-columns: 1fr; }
-  .mama-capa-foto { aspect-ratio: 1.19; }
+  .mama-capa-grid {
+    grid-template-areas: 'texto' 'bolo' 'acoes';
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    row-gap: clamp(1rem, 3.5vw, 2rem);
+  }
+  .mama-capa-acoes { margin-top: 0; }
+  .mama-bolo-palco { width: min(100%, 31rem); justify-self: center; }
   .catalogo-busca { flex-basis: 100%; max-width: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .mama-bolo-poster, .mama-bolo-tela { transition: none; }
   .texto-liquido[data-revelacao] .texto-liquido-linha { opacity: 1 !important; filter: none !important; }
   .destaques-trilha { scroll-behavior: auto; }
   .destaque-bolo[data-aberto="true"] .photo { transform: none; }
