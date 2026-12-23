@@ -1,45 +1,45 @@
 import { useEffect, useState } from 'react';
-import boneca from '../assets/maysinha.png';
+import boneca from '../assets/maysinha.webp';
 import { WhatsApp } from './componentes';
 
-const duracaoCiclo = 60_000;
-const intervaloEntreFalas = 3200;
-
-const falas = [
-  { texto: 'Olá, eu sou a maysinha', duracao: intervaloEntreFalas },
-  { texto: 'tudo aqui é feito com amor', duracao: intervaloEntreFalas },
-  { texto: 'Qual será o seu pedido?', duracao: duracaoCiclo - 2 * intervaloEntreFalas },
-] as const;
+const duracaoFala = 3600;
+const falas = ['Olá, eu sou a Maysinha!', 'Tudo aqui é feito com amor', 'Qual será o seu pedido?'] as const;
 
 export function Maysinha() {
-  const [etapa, setEtapa] = useState<number | 'pausa' | null>(null);
-  const fala = typeof etapa === 'number' ? falas[etapa] : null;
+  const [etapa, setEtapa] = useState<number | null>(null);
+  const [rodapeVisivel, setRodapeVisivel] = useState(false);
+  const fala = etapa === null ? null : falas[etapa];
 
   useEffect(() => {
     if (etapa === null) return;
 
-    const emPausa = etapa === 'pausa';
-    const duracao = emPausa ? duracaoCiclo : falas[etapa].duracao;
-    const proxima = emPausa ? 0 : (etapa + 1) % falas.length;
-    const timer = window.setTimeout(() => setEtapa(proxima), duracao);
+    const timer = window.setTimeout(() => setEtapa(etapa + 1 < falas.length ? etapa + 1 : null), duracaoFala);
     return () => window.clearTimeout(timer);
   }, [etapa]);
 
+  // No rodapé a Maysinha já aparece grande, com o mesmo botão de contato.
+  useEffect(() => {
+    const rodape = document.getElementById('contato');
+    if (!rodape || !window.IntersectionObserver) return;
+
+    const observador = new IntersectionObserver(([entrada]) => setRodapeVisivel(entrada.isIntersecting), { threshold: .2 });
+    observador.observe(rodape);
+    return () => observador.disconnect();
+  }, []);
+
   return (
-    <aside className="maysinha-widget" aria-label="Maysinha e WhatsApp">
+    <aside className="maysinha" aria-label="Maysinha e WhatsApp" hidden={rodapeVisivel}>
       <div className="maysinha-apresentacao">
-        <p id="maysinha-fala" className={fala ? 'maysinha-balao' : 'sr-only'} role="status">
-          {fala && <span key={fala.texto}>{fala.texto}</span>}
-        </p>
+        <p id="maysinha-fala" className={fala ? 'maysinha-balao' : 'sr-only'} role="status">{fala}</p>
         <button
           className="maysinha-botao"
           type="button"
           aria-controls="maysinha-fala"
           aria-expanded={fala !== null}
           aria-label={fala ? 'Fechar apresentação da Maysinha' : 'Rever apresentação da Maysinha'}
-          onClick={() => setEtapa(fala ? 'pausa' : 0)}
+          onClick={() => setEtapa(fala ? null : 0)}
         >
-          <img src={boneca} width={1205} height={1305} alt="" decoding="async" fetchPriority="low" onLoad={() => setEtapa(0)} />
+          <img src={boneca} width={702} height={760} alt="" decoding="async" fetchPriority="low" onLoad={() => setEtapa(0)} />
         </button>
       </div>
       <WhatsApp className="whatsapp-flutuante" />

@@ -1,83 +1,65 @@
-import type { ReactNode } from "react";
-import { Link } from "react-router";
-import { rotas } from "./caminhos";
-import { marca } from "./conteudo";
-import type { ItemCatalogo } from "./conteudo";
-import { logo } from "./imagens";
-import type { Imagem } from "./imagens";
-import instagramIcone from "../assets/instagram-oficial-colorido.png";
-import whatsappVerde from "../assets/whatsapp-oficial-verde.svg";
-import whatsappBranco from "../assets/whatsapp-oficial-branco.svg";
+import type { ReactNode } from 'react';
+import { Link } from 'react-router';
+import instagramIcone from '../assets/instagram-app.svg';
+import whatsappBranco from '../assets/whatsapp-oficial-branco.svg';
+import { rotas } from './caminhos';
+import { marca } from './conteudo';
+import type { ItemCatalogo } from './conteudo';
+import { logo, srcSetDaFoto } from './imagens';
+import type { Imagem } from './imagens';
 
-export function LinkBotao({
-  to,
-  children,
-  variante = "",
-  seta = "direita",
-}: {
-  to: string;
-  children: ReactNode;
-  variante?: string;
-  seta?: "direita" | "baixo";
-}) {
-  return (
-    <Link className={`button ${variante}`} to={to}>
-      {children}
-      <span className={seta === "baixo" ? "seta seta-baixo" : "seta"} aria-hidden="true" />
-    </Link>
-  );
+export function Icone({ d }: { d: string }) {
+  return <svg className="icone" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
 }
 
-export function Foto({
-  src,
-  alt,
-  className = "",
-}: Imagem & { className?: string }) {
+export function LinkBotao({ to, children, variante = '' }: { to: string; children: ReactNode; variante?: string }) {
+  return <Link className={`botao ${variante}`} to={to}>{children}</Link>;
+}
+
+export function Foto({ src, alt, sizes, prioridade = false, className }: Imagem & {
+  sizes: string;
+  prioridade?: boolean;
+  className?: string;
+}) {
   return (
     <img
-      className={`photo ${className}`}
+      className={className}
+      sizes={sizes}
+      srcSet={srcSetDaFoto(src)}
       src={src}
       alt={alt}
-      loading="lazy"
+      loading={prioridade ? 'eager' : 'lazy'}
+      fetchPriority={prioridade ? 'high' : undefined}
       decoding="async"
     />
   );
 }
 
-export function Marca({ somenteLogo = false }: { somenteLogo?: boolean }) {
+export function Marca() {
   return (
-    <Link
-      className="brand"
-      to={rotas.inicio}
-      aria-label={`${marca.nome}, início`}
-    >
-      <img src={logo} width={1080} height={1080} alt="" />
-      {!somenteLogo && <span>{marca.nome}</span>}
+    <Link className="marca" to={rotas.inicio} aria-label={`${marca.nome}, início`}>
+      <img src={logo} width={418} height={420} alt="" />
+      <span>{marca.nome}</span>
     </Link>
   );
 }
 
-export function WhatsApp({
-  children,
-  produto,
-  className = "button",
-  icone = "branco",
-}: {
+function linkDaFoto(id: string) {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const url = new URL(`${base}${rotas.catalogo}`, window.location.origin);
+  url.searchParams.set('foto', id);
+  return url.href;
+}
+
+export function WhatsApp({ children, produto, className = 'botao' }: {
   children?: ReactNode;
-  produto?: string;
+  produto?: Pick<ItemCatalogo, 'id' | 'nome'>;
   className?: string;
-  icone?: "branco" | "verde";
 }) {
   const url = new URL(marca.whatsapp.url);
-  const mensagem = produto
-    ? `Olá! Tenho interesse neste item da Doces da Mamá: ${produto}.`
-    : "Olá! Gostaria de saber mais sobre encomendas da Doces da Mamá.";
-  url.searchParams.set("text", mensagem);
-  const rotulo = produto
-    ? `Consultar ${produto} pelo WhatsApp`
-    : children
-      ? undefined
-      : "Falar pelo WhatsApp";
+  url.searchParams.set('text', produto
+    ? `Olá! Vi este item no catálogo da Doces da Mamá e queria saber mais: ${produto.nome}\n${linkDaFoto(produto.id)}`
+    : 'Olá! Gostaria de saber mais sobre encomendas da Doces da Mamá.');
 
   return (
     <a
@@ -85,56 +67,39 @@ export function WhatsApp({
       href={url.href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={rotulo}
+      aria-label={children ? undefined : 'Falar pelo WhatsApp'}
     >
-      <img
-        className="icone-social"
-        src={icone === "verde" ? whatsappVerde : whatsappBranco}
-        alt=""
-      />
+      <img className="icone-social" src={whatsappBranco} alt="" />
       {children}
     </a>
   );
 }
 
-export function Instagram() {
+export function Instagram({ comPerfil = false }: { comPerfil?: boolean }) {
   return (
     <a
-      className="instagram-icone"
+      className={comPerfil ? 'instagram-perfil' : 'instagram-icone'}
       href={marca.instagram.url}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Instagram ${marca.instagram.perfil}`}
     >
       <img className="icone-social" src={instagramIcone} alt="" />
+      {comPerfil && marca.instagram.perfil}
     </a>
   );
 }
 
-export function CartaoProduto({
-  item,
-  ampliar,
-}: {
+export function CartaoBolo({ item, ampliar, sizes, className = '' }: {
   item: ItemCatalogo;
-  ampliar: (item: ItemCatalogo) => void;
+  ampliar: (id: string) => void;
+  sizes: string;
+  className?: string;
 }) {
-  const { nome, descricao, foto } = item;
-
   return (
-    <article className="bolo-card" data-card-id={item.id}>
-      <button
-        type="button"
-        className="foto-produto"
-        onClick={() => ampliar(item)}
-        aria-label={`Ampliar foto de ${nome}`}
-        aria-haspopup="dialog"
-      >
-        <Foto {...foto} />
-      </button>
-      <div className="bolo-card-texto">
-        <h3>{nome}</h3>
-        <p>{descricao}</p>
-      </div>
-    </article>
+    <button type="button" className={`cartao ${className}`} aria-haspopup="dialog" onClick={() => ampliar(item.id)}>
+      <span className="cartao-foto"><Foto {...item.foto} sizes={sizes} /></span>
+      <span className="cartao-nome">{item.nome}</span>
+    </button>
   );
 }

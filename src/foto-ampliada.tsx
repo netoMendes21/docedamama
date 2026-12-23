@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef } from 'react';
-import { WhatsApp } from './componentes';
+import type { CSSProperties } from 'react';
+import { Icone, WhatsApp } from './componentes';
+import { categorias } from './conteudo';
 import type { ItemCatalogo } from './conteudo';
 
 export function FotoAmpliada({ itens, indice, selecionar, fechar }: {
@@ -11,6 +13,7 @@ export function FotoAmpliada({ itens, indice, selecionar, fechar }: {
   const dialogo = useRef<HTMLDialogElement>(null);
   const tituloId = useId();
   const item = itens[indice];
+  const categoria = categorias.find(({ id }) => id === item.categoria);
 
   useEffect(() => {
     const elemento = dialogo.current;
@@ -28,7 +31,8 @@ export function FotoAmpliada({ itens, indice, selecionar, fechar }: {
   return (
     <dialog
       ref={dialogo}
-      className="catalogo-dialogo"
+      className="dialogo"
+      style={{ '--cor': categoria?.cor } as CSSProperties}
       aria-labelledby={tituloId}
       onClose={(event) => {
         if (!event.currentTarget.open) fechar();
@@ -45,22 +49,21 @@ export function FotoAmpliada({ itens, indice, selecionar, fechar }: {
       }}
     >
       <div className="dialogo-conteudo">
-        <button className="dialogo-fechar" type="button" aria-label="Fechar foto" onClick={() => dialogo.current?.close()}>×</button>
-        <img className="dialogo-foto" {...item.foto} />
+        <img key={item.id} className="dialogo-foto" {...item.foto} />
         <div className="dialogo-detalhes">
+          <p className="dialogo-categoria">{categoria?.nome}</p>
           <h2 id={tituloId}>{item.nome}</h2>
+          <p>{item.descricao}</p>
+          <WhatsApp produto={item}>Quero um assim</WhatsApp>
           {itens.length > 1 && (
             <div className="dialogo-navegacao" role="group" aria-label="Navegar entre fotos">
-              <button type="button" aria-label="Foto anterior" onClick={() => navegar(-1)}>
-                <span className="seta anterior" aria-hidden="true" />
-              </button>
-              <button type="button" aria-label="Próxima foto" onClick={() => navegar(1)}>
-                <span className="seta" aria-hidden="true" />
-              </button>
+              <button type="button" aria-label="Foto anterior" onClick={() => navegar(-1)}><Icone d="M15 5l-7 7 7 7" /></button>
+              <button type="button" aria-label="Próxima foto" onClick={() => navegar(1)}><Icone d="M9 5l7 7-7 7" /></button>
+              <span className="dialogo-posicao">{indice + 1} de {itens.length}</span>
             </div>
           )}
-          <WhatsApp produto={item.nome}>Consultar pelo WhatsApp</WhatsApp>
         </div>
+        <button className="dialogo-fechar" type="button" aria-label="Fechar foto" onClick={() => dialogo.current?.close()}><Icone d="M6 6l12 12M18 6L6 18" /></button>
       </div>
     </dialog>
   );

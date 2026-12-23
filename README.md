@@ -17,21 +17,31 @@ Abra o endereço local que o Vite exibir.
 
 | O que trocar | Arquivo |
 | --- | --- |
-| Marca, contatos, categorias e produtos | `src/conteudo.ts` |
-| Landing, navegação e rodapé | `src/doceriamama.tsx` |
-| Filtros, busca e ampliação de fotos | `src/catalogo.tsx` |
-| Cards, ícones e links de contato | `src/componentes.tsx` |
-| Endereços e configuração das rotas | `src/caminhos.ts` e `src/roteador.tsx` |
-| Cores, fontes e ajustes responsivos | `src/estilos.css` e `src/doceriamama.css` |
+| Marca, contatos, ocasiões (nome e cor) e produtos | `src/conteudo.ts` e `src/bolos-instagram.ts` |
+| Bolos e cores da abertura | `src/hero.tsx` |
+| Página inicial, cabeçalho e rodapé | `src/doceriamama.tsx` |
+| Filtros e busca do catálogo | `src/catalogo.tsx` |
+| Foto ampliada | `src/foto-ampliada.tsx` |
+| Entrada dos bolos pelas laterais | `src/use-entrada-lateral.ts` |
+| Moldura da logo | `src/moldura.tsx` |
+| Fotos, botões e links de contato | `src/componentes.tsx` |
+| Endereços e rotas | `src/caminhos.ts` e `src/roteador.tsx` |
+| Cores, fontes, toldo e peças comuns | `src/estilos.css` |
+| Visual de cada seção | `src/doceriamama.css` |
 | Logo e fotografias | `assets/` e `src/imagens.ts` |
 
-Cadastre cada produto com uma foto em `src/conteudo.ts` ou `src/bolos-instagram.ts`. Use `destaque` com um número para definir a posição do item na galeria da página inicial.
+Para incluir um bolo, coloque a foto em `assets/bolos/` e cadastre o item em `src/bolos-instagram.ts`, com uma das ocasiões de `src/conteudo.ts`. As versões menores em WebP são geradas pelo Vite. O campo `destaque` define a posição na galeria da página inicial; os números 1 e 8 aparecem em tamanho grande.
 
-O `index.html` carrega o aplicativo. O React Router exibe a landing em `/` e o catálogo em `/catalogo`. Os endereços anteriores redirecionam para essas duas páginas. A galeria usa os parâmetros `categoria` e `busca` na URL, permitindo compartilhar a seleção.
+A landing fica em `/` e o catálogo em `/catalogo`. O catálogo aceita `categoria`, `busca` e `foto` na URL, então dá para compartilhar uma ocasião ou um bolo específico. O botão "Quero um assim" abre o WhatsApp com o nome do bolo e o link da foto.
 
-Os botões de contato abrem o WhatsApp. Na foto ampliada de um produto, o link de consulta preenche a mensagem com o nome do item. O atalho flutuante aparece no canto inferior direito. Os ícones oficiais vieram dos pacotes de marca do [Instagram](https://www.meta.com/brand/resources/instagram/instagram-brand/) e do [WhatsApp](https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/).
+## Identidade
 
-O [CMSFilterGallery do Framer](https://framer.com/m/CMSFilterGallery-IaQshF.js@0ndMlmb0xz2d769pdHWa) serviu de referência para os filtros, a busca e a ampliação de fotos implementados em React.
+- **Moldura:** o contorno da logo, em chocolate com pesponto, emoldura as fotos da abertura.
+- **Toldo:** listras e barrado em ondas abrem cada página, na cor do bolo ou da ocasião.
+- **Cores:** chocolate para texto, cereja para ações, rosa glacê e azul do prato da logo como fundos.
+- **Letras:** Sansita Swashed nos títulos e DM Sans nos textos.
+
+Os ícones oficiais vieram dos pacotes de marca do [Instagram](https://www.meta.com/brand/resources/instagram/instagram-brand/) e do [WhatsApp](https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/).
 
 ## Compilar
 

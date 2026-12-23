@@ -8,7 +8,7 @@ import bailarina from '../assets/07-galeria-bailarina.jpg';
 import vintage from '../assets/08-sobre-vintage-retangular.jpg';
 import brownies from '../assets/09-doces-brownie.jpg';
 import encomenda from '../assets/10-cta-rosa-cerejas-lacos.jpg';
-export { default as logo } from '../assets/logo.jpg';
+export { default as logo } from '../assets/logo-recortada.webp';
 
 export type Imagem = { src: string; alt: string };
 
@@ -24,3 +24,17 @@ export const fotos = {
   brownies: { src: brownies, alt: 'Brownies de chocolate cortados em quadrados' },
   encomenda: { src: encomenda, alt: 'Bolo rosa decorado com cerejas e laços vermelhos' },
 } satisfies Record<string, Imagem>;
+
+const originais = import.meta.glob<string>(['../assets/{0,1,Captura}*.{jpg,png}', '../assets/bolos/**/*.{jpg,png}'], { eager: true, import: 'default' });
+const reduzidas = import.meta.glob<string>(['../assets/{0,1,Captura}*.{jpg,png}', '../assets/bolos/**/*.{jpg,png}'], {
+  eager: true,
+  query: { w: '240;480;960', format: 'webp', quality: '78', as: 'srcset' },
+  import: 'default',
+});
+
+const versoes = new Map(Object.entries(originais).map(([caminho, src]) => [src, reduzidas[caminho]]));
+
+/** Versões menores em WebP, geradas pelo Vite a partir da foto original. */
+export function srcSetDaFoto(src: string) {
+  return versoes.get(src);
+}

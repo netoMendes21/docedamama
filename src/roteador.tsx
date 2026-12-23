@@ -16,12 +16,9 @@ function Pagina({ titulo, descricao, children }: { titulo: string; descricao: st
   );
 }
 
-function Redirecionar({ destino, ancora, categoria }: { destino: string; ancora?: string; categoria?: string }) {
+function Redirecionar({ destino, ancora }: { destino: string; ancora?: string }) {
   const { search, hash } = useLocation();
-  const parametros = new URLSearchParams(search);
-  if (categoria && !parametros.has('categoria')) parametros.set('categoria', categoria);
-
-  return <Navigate replace to={{ pathname: destino, search: parametros.toString(), hash: ancora ?? hash }} />;
+  return <Navigate replace to={{ pathname: destino, search, hash: ancora ?? hash }} />;
 }
 
 const enderecosAntigos = [
@@ -33,8 +30,8 @@ const enderecosAntigos = [
   { path: '/doceriamama/catalogo/index.html', destino: rotas.catalogo },
   { path: '/sobre', destino: rotas.inicio, ancora: '#contato' },
   { path: '/sobre.html', destino: rotas.inicio, ancora: '#contato' },
-  { path: '/ocasioes', destino: rotas.catalogo, categoria: 'bolos-decorados', ancora: '#produtos' },
-  { path: '/ocasioes.html', destino: rotas.catalogo, categoria: 'bolos-decorados', ancora: '#produtos' },
+  { path: '/ocasioes', destino: rotas.catalogo },
+  { path: '/ocasioes.html', destino: rotas.catalogo },
 ];
 
 export const roteador = createBrowserRouter([
@@ -62,11 +59,11 @@ export const roteador = createBrowserRouter([
         path: '*',
         element: (
           <Pagina titulo="Página não encontrada" descricao="Página não encontrada.">
-            <section className="wrap section error-page">
-              <h1>Página não encontrada</h1>
-              <div className="actions">
-                <LinkBotao to={rotas.inicio}>Voltar ao início</LinkBotao>
-                <LinkBotao to={rotas.catalogo} variante="outline">Ver catálogo</LinkBotao>
+            <section className="abertura toldo">
+              <div className="wrap">
+                <h1>Página não encontrada</h1>
+                <p>O endereço mudou ou foi digitado errado.</p>
+                <LinkBotao to={rotas.catalogo}>Ver o catálogo</LinkBotao>
               </div>
             </section>
           </Pagina>
