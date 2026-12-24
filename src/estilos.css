@@ -2,40 +2,49 @@
 
 :root {
   color-scheme: light;
-  --chocolate: #42200f;
-  --chocolate-claro: #74411f;
-  --glace: #f7b3c2;
-  --cereja: #b8142f;
-  --cereja-escura: #8f0c22;
-  --prato: #a5dbe2;
-  --creme: #fff3e6;
+  /* Da logo: marrom da moldura no texto, rosa do filete nos destaques */
+  --tinta: #2e1d17;
+  --tinta-suave: #6f5d57;
+  --rosa: #ad3a5f;
+  --rosa-escuro: #8c2a4a;
+  --rosa-claro: #fbeff2;
+  --linha: #ebe2e1;
   --branco: #fff;
-  --titulo: "Sansita Swashed Variable", "Cooper Black", Georgia, serif;
+  --vidro: #ffffffa8;
+  --borda-vidro: #ffffffb8;
+  --letra: "Alex Brush", "Brush Script MT", cursive;
   --corpo: "DM Sans Variable", system-ui, sans-serif;
   --rapido: 220ms cubic-bezier(.22, .61, .36, 1);
-  --margem: clamp(1rem, 4.5vw, 4rem);
-  --respiro: clamp(3.5rem, 7vw, 6.5rem);
-  /* Meia faixa do toldo: cada onda do barrado termina junto com uma listra. */
-  --onda: clamp(1.1rem, 1.9vw, 1.6rem);
-  --forma-moldura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200' preserveAspectRatio='none'%3E%3Cpath d='M0-100C6-90 18-85 32-85C50-85 61-75 61-61C75-61 85-50 85-32C85-18 90-6 100 0C90 6 85 18 85 32C85 50 75 61 61 61C61 75 50 85 32 85C18 85 6 90 0 100C-6 90-18 85-32 85C-50 85-61 75-61 61C-75 61-85 50-85 32C-85 18-90 6-100 0C-90-6-85-18-85-32C-85-50-75-61-61-61C-61-75-50-85-32-85C-18-85-6-90 0-100Z'/%3E%3C/svg%3E");
+  --margem: clamp(1rem, 4vw, 3.5rem);
+  --respiro: clamp(4rem, 8vw, 7.5rem);
+  --canto: 1.25rem;
+  /* Altura ocupada pela barra do topo, com a folga em volta */
+  --topo: 5rem;
 }
 
-body { margin: 0; background: var(--branco); color: var(--chocolate); font: 1.0625rem/1.55 var(--corpo); overflow-x: clip; }
-body:has(dialog[open]) { overflow: hidden; }
+html { scroll-padding-top: calc(var(--topo) + .75rem); scrollbar-gutter: stable; }
+body { margin: 0; background: var(--branco); color: var(--tinta); font: 1.0625rem/1.6 var(--corpo); overflow-x: clip; }
 a { color: inherit; }
 img { display: block; max-width: 100%; }
 button, input { font: inherit; }
 button { cursor: pointer; }
-:focus-visible { outline: 3px solid var(--cereja); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--rosa); outline-offset: 3px; }
 main:focus { outline: none; }
 
-h1, h2, h3 { margin: 0; font-family: var(--titulo); font-weight: 700; line-height: 1; letter-spacing: -.01em; text-wrap: balance; }
-h1 { font-size: clamp(2.7rem, 5.5vw, 4.7rem); }
-h2 { font-size: clamp(2.2rem, 4.4vw, 3.9rem); }
-h3 { font-size: 1.6rem; }
+h1, h2, h3 { margin: 0; font-weight: 700; line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
+h3 { font-size: 1.2rem; letter-spacing: -.015em; }
 p { margin: 0; text-wrap: pretty; }
 
-.wrap { width: min(100% - var(--margem) * 2, 76rem); margin-inline: auto; }
+/* Letra da logo, nas palavras em destaque. É miúda, por isso cresce em relação ao título. */
+.letra { font-family: var(--letra); font-weight: 400; letter-spacing: 0; }
+:is(h1, h2) .letra { display: inline-block; color: var(--rosa); font-size: 1.38em; line-height: .85; }
+
+/* Vidro fosco: só em peças que ficam por cima de uma foto ou da página rolando. */
+.vidro { border: 1px solid var(--borda-vidro); background: var(--vidro); backdrop-filter: blur(18px) saturate(1.5); box-shadow: 0 8px 32px #2e1d171a; }
+
+.wrap { width: min(100% - var(--margem) * 2, 78rem); margin-inline: auto; }
 .pular { position: absolute; z-index: 9; top: .5rem; left: var(--margem); padding: .6rem 1rem; border-radius: .5rem; background: var(--branco); }
 .pular:not(:focus) { clip-path: inset(50%); }
 
@@ -45,62 +54,42 @@ p { margin: 0; text-wrap: pretty; }
   align-items: center;
   justify-content: center;
   gap: .6rem;
-  padding: .6rem 1.4rem;
-  border: 2px solid var(--cereja);
+  padding: .6rem 1.5rem;
+  border: 1.5px solid var(--rosa);
   border-radius: 99rem;
-  background: var(--cereja);
+  background: var(--rosa);
   color: var(--branco);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
   transition: background-color var(--rapido), border-color var(--rapido), color var(--rapido);
 }
-.botao:hover { border-color: var(--cereja-escura); background: var(--cereja-escura); }
-.botao.contorno { border-color: var(--chocolate); background: transparent; color: var(--chocolate); }
-.botao.contorno:hover { background: var(--chocolate); color: var(--branco); }
+.botao:hover { border-color: var(--rosa-escuro); background: var(--rosa-escuro); }
+.botao.contorno { border-color: var(--tinta); background: transparent; color: var(--tinta); }
+.botao.contorno:hover { background: var(--tinta); color: var(--branco); }
+.botao.contorno .icone-social { display: none; }
 
 .icone-social { flex: none; width: 1.35rem; height: 1.35rem; }
-.instagram-icone { display: grid; width: 2.9rem; height: 2.9rem; place-items: center; border-radius: .75rem; transition: transform var(--rapido); }
-.instagram-icone:hover { transform: scale(1.07); }
-.instagram-icone .icone-social { width: 2.6rem; height: 2.6rem; }
-.instagram-perfil { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; }
-.icone { display: block; width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.instagram-perfil { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-weight: 600; text-decoration: none; }
+.instagram-perfil:hover { color: var(--rosa); }
+.icone { display: block; flex: none; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Toldo listrado de confeitaria, com barrado em ondas sobre a seção seguinte. */
-.toldo {
-  --listras: repeating-linear-gradient(90deg, #ffffff3d 0 calc(var(--onda) * 2), transparent 0 calc(var(--onda) * 4));
-  position: relative;
-  z-index: 1;
-  background: var(--listras) var(--cor, var(--glace));
-  transition: background-color 500ms ease;
+.setas { display: flex; gap: .5rem; }
+.setas button { display: grid; width: 2.9rem; height: 2.9rem; padding: 0; place-items: center; border: 1px solid var(--borda-vidro); border-radius: 50%; background: var(--vidro); backdrop-filter: blur(18px) saturate(1.5); color: var(--tinta); transition: background-color var(--rapido); }
+.setas button:hover { background: var(--branco); }
+
+/* Cartão de bolo */
+.cartao { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid var(--linha); border-radius: var(--canto); background: var(--branco); text-decoration: none; transition: border-color var(--rapido); }
+.cartao-foto { position: relative; display: block; overflow: hidden; width: 100%; aspect-ratio: 4 / 5; background: var(--rosa-claro); }
+.cartao-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--altura); transition: transform 650ms cubic-bezier(.22, .8, .24, 1); }
+.cartao-etiqueta { position: absolute; top: .7rem; left: .7rem; padding: .3rem .8rem; border-radius: 99rem; box-shadow: none; font-size: .875rem; font-weight: 600; line-height: 1.3; }
+.cartao-texto { display: flex; flex-direction: column; gap: .3rem; padding: 1rem 1.1rem 1.25rem; }
+.cartao-nome { font-size: 1.125rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; }
+.cartao-descricao { color: var(--tinta-suave); font-size: .9375rem; line-height: 1.45; }
+@media (hover: hover) {
+  .cartao:hover { border-color: #cdb9b8; }
+  .cartao:hover .cartao-foto img { transform: scale(1.035); }
 }
-.toldo::after {
-  position: absolute;
-  top: calc(100% - 1px);
-  right: 0;
-  left: 0;
-  height: var(--onda);
-  background: var(--listras) var(--cor, var(--glace));
-  mask: radial-gradient(circle at 50% 0, #000 calc(var(--onda) - .5px), transparent var(--onda)) 0 0 / calc(var(--onda) * 2) 100% repeat-x;
-  transition: background-color 500ms ease;
-  content: "";
-}
-
-/* Moldura da logo */
-.moldura { position: relative; aspect-ratio: 1; }
-.moldura svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.moldura-borda { fill: var(--chocolate-claro); }
-.moldura-pesponto { fill: none; stroke: var(--creme); stroke-width: .7; stroke-dasharray: 2.4 1.6; }
-.moldura-filete { fill: var(--branco); }
-.moldura-fotos { position: absolute; inset: 6.4%; mask: var(--forma-moldura) center / 100% 100% no-repeat; }
-
-/* Cartão de foto */
-.cartao { display: flex; min-width: 0; flex-direction: column; gap: .6rem; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: zoom-in; }
-.cartao-foto { display: block; overflow: hidden; width: 100%; aspect-ratio: 4 / 5; border-radius: 1rem; background: var(--creme); }
-.cartao-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms cubic-bezier(.22, .8, .24, 1); }
-.cartao:hover .cartao-foto img { transform: scale(1.04); }
-.cartao-nome { font-weight: 600; line-height: 1.3; text-wrap: balance; }
-.cartao:hover .cartao-nome { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

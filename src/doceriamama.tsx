@@ -1,128 +1,101 @@
-import { useState } from 'react';
-import type { CSSProperties } from 'react';
-import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router';
-import boneca from '../assets/maysinha.webp';
+import { Link, Outlet, ScrollRestoration } from 'react-router';
+import { Cabecalho } from './cabecalho';
 import { rotas } from './caminhos';
-import { CartaoBolo, Foto, Instagram, LinkBotao, Marca, WhatsApp } from './componentes';
+import { CartaoBolo, Foto, Icone, LinkBotao, Marca, WhatsApp } from './componentes';
 import { categorias, itensCatalogo, marca } from './conteudo';
-import { FotoAmpliada } from './foto-ampliada';
 import { Hero } from './hero';
-import { Maysinha } from './maysinha';
-import { useEntradaLateral } from './use-entrada-lateral';
+import { Ocasioes } from './ocasioes';
+import { QuemFaz } from './quem-faz';
+import { useEntradaVertical } from './use-entrada-vertical';
+import { WhatsAppFlutuante } from './whatsapp-flutuante';
 
 const destaques = itensCatalogo
   .filter(({ destaque }) => destaque !== undefined)
   .sort((a, b) => (a.destaque ?? 0) - (b.destaque ?? 0));
 
-const ocasioes = categorias.map((categoria) => {
-  const itens = itensCatalogo.filter((item) => item.categoria === categoria.id);
-  return { ...categoria, total: itens.length, amostras: itens.slice(0, 4) };
-});
+const fotoContato = itensCatalogo.find(({ id }) => id === 'flores-rosa-relevo')?.foto;
 
-/** Bolinho da Maysinha: massa de chocolate, cobertura rosa e cereja. */
-function IconeBolo() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <ellipse cx="12" cy="21" rx="11.5" ry="2" fill="#a5dbe2" />
-      <path d="M3.5 10h17v9c0 1.4-17 1.4-17 0z" fill="#42200f" stroke="#fff3e6" strokeWidth=".8" />
-      <path d="M3 9.5c0-3.5 18-3.5 18 0v3.2c0 2-3 2-3 0 0 2.6-3 2.6-3 .3 0 2.3-3 2.3-3 0 0 2.6-3 2.6-3 0 0 2-3 2-3-.3 0 1.8-3 1.8-3 0z" fill="#f7b3c2" />
-      <circle cx="12" cy="5" r="2.7" fill="#b8142f" />
-      <circle cx="11.2" cy="4.2" r=".7" fill="#fff" />
-    </svg>
-  );
-}
+const frases = [marca.slogan, 'Feito sob encomenda', 'Sua ideia vira bolo', 'Do primeiro mês aos 50 anos'];
 
-function Cabecalho() {
+/** Faixa que corre devagar. A segunda cópia existe só para emendar o movimento. */
+function Faixa() {
   return (
-    <header className="cabecalho">
-      <div className="wrap cabecalho-linha">
-        <Marca />
-        <nav aria-label="Principal">
-          <NavLink className="cabecalho-link" to={rotas.catalogo}><IconeBolo />Catálogo</NavLink>
-          <Instagram />
-        </nav>
-      </div>
-    </header>
-  );
-}
-
-function Ocasioes() {
-  return (
-    <section className="ocasioes" aria-labelledby="ocasioes-titulo">
-      <div className="wrap">
-        <h2 id="ocasioes-titulo">Qual é a festa?</h2>
-        <ul>
-          {ocasioes.map(({ id, nome, cor, total, amostras }) => (
-            <li key={id} style={{ '--cor': cor } as CSSProperties}>
-              <Link to={`${rotas.catalogo}?categoria=${id}`}>
-                <span className="ocasiao-nome">{nome}</span>
-                <span className="ocasiao-total">{total} {total === 1 ? 'opção' : 'opções'}</span>
-                <span className="ocasiao-fotos" aria-hidden="true">
-                  {amostras.map(({ id: item, foto }) => <Foto key={item} src={foto.src} alt="" sizes="7rem" />)}
-                </span>
-              </Link>
-            </li>
-          ))}
+    <div className="faixa letra">
+      {[false, true].map((copia) => (
+        <ul key={String(copia)} aria-hidden={copia || undefined}>
+          {[...frases, ...frases].map((frase, indice) => <li key={indice} aria-hidden={indice >= frases.length || undefined}>{frase}</li>)}
         </ul>
+      ))}
+    </div>
+  );
+}
+
+function Destaques() {
+  const grade = useEntradaVertical<HTMLDivElement>();
+
+  return (
+    <section className="wrap secao" id="trabalhos" aria-labelledby="trabalhos-titulo">
+      <div className="secao-topo">
+        <h2 id="trabalhos-titulo">Bolos que já <span className="letra">saíram daqui</span></h2>
+        <Link className="ver-todos" to={rotas.catalogo}>Ver os {itensCatalogo.length} modelos<Icone d="M5 12h14M13 6l6 6-6 6" /></Link>
       </div>
+      <div className="grade grade-destaques" ref={grade}>
+        {destaques.map((item) => <CartaoBolo key={item.id} item={item} etiqueta />)}
+      </div>
+      <LinkBotao to={rotas.catalogo} variante="contorno secao-botao">Ver o catálogo completo</LinkBotao>
     </section>
   );
 }
 
-function Trabalhos() {
-  const [idFoto, setIdFoto] = useState<string | null>(null);
-  const mosaico = useEntradaLateral<HTMLDivElement>();
-  const indiceFoto = destaques.findIndex(({ id }) => id === idFoto);
-
+function ComoPedir() {
   return (
-    <section className="trabalhos" aria-labelledby="trabalhos-titulo">
-      <div className="wrap">
-        <div className="trabalhos-topo">
-          <h2 id="trabalhos-titulo">Já saíram daqui</h2>
-          <p>Todas as fotos são de encomendas feitas pela Mamá. Toque em um bolo para ver de perto.</p>
-        </div>
-        <div className="mosaico" ref={mosaico}>
-          {destaques.map((item) => {
-            const grande = item.destaque === 1 || item.destaque === 8;
-            return (
-              <CartaoBolo
-                key={item.id}
-                item={item}
-                ampliar={setIdFoto}
-                className={grande ? 'cartao-grande' : ''}
-                sizes={grande ? '(max-width: 48rem) 92vw, 37rem' : '(max-width: 48rem) 46vw, 18rem'}
-              />
-            );
-          })}
-        </div>
-        <LinkBotao to={rotas.catalogo} variante="contorno">Ver os {itensCatalogo.length} bolos e doces</LinkBotao>
+    <section className="wrap secao" id="como-pedir" aria-labelledby="como-pedir-titulo">
+      <div className="secao-topo">
+        <h2 id="como-pedir-titulo">Como pedir <span className="letra">o seu</span></h2>
       </div>
-      {indiceFoto >= 0 && (
-        <FotoAmpliada itens={destaques} indice={indiceFoto} selecionar={setIdFoto} fechar={() => setIdFoto(null)} />
-      )}
+      <ol className="passos">
+        <li><h3>Escolha uma ideia</h3><p>Veja o catálogo ou separe uma foto de referência.</p></li>
+        <li><h3>Chame no WhatsApp</h3><p>Mande a data da festa e o tema.</p></li>
+        <li><h3>Combine os detalhes</h3><p>Sabores, disponibilidade e valores a gente acerta na conversa.</p></li>
+      </ol>
+    </section>
+  );
+}
+
+function Contato() {
+  return (
+    <section className="wrap contato" id="contato" aria-labelledby="contato-titulo">
+      {fotoContato && <Foto src={fotoContato.src} alt="" ampla sizes="(max-width: 48rem) 92vw, 76rem" />}
+      <div className="contato-cartao vidro">
+        <h2 id="contato-titulo">Já sabe qual vai <span className="letra">ser o seu?</span></h2>
+        <p>Estamos em {marca.localizacao}.</p>
+        <WhatsApp>Pedir pelo WhatsApp</WhatsApp>
+      </div>
     </section>
   );
 }
 
 function Rodape() {
   return (
-    <footer className="rodape" id="contato">
-      <div className="wrap rodape-convite">
-        <img className="rodape-boneca" src={boneca} width={702} height={760} alt="Maysinha, a bonequinha da Doces da Mamá, segurando um bolo" loading="lazy" />
-        <div>
-          <h2>Já sabe qual vai ser o seu?</h2>
-          <p>
-            Mande a data da festa, o tema e, se tiver, uma foto de referência.
-            Sabores, disponibilidade e valores a gente combina na conversa.
-          </p>
-          <WhatsApp>Chamar no WhatsApp</WhatsApp>
+    <footer className="rodape">
+      <div className="wrap rodape-colunas">
+        <div className="rodape-marca">
+          <Marca />
+          <p>{marca.slogan}.</p>
         </div>
-      </div>
-      <div className="rodape-base">
-        <div className="wrap">
-          <span>{marca.nome}, {marca.localizacao}</span>
-          <span>WhatsApp {marca.whatsapp.numero}</span>
-          <Instagram comPerfil />
+        <nav aria-labelledby="rodape-catalogo">
+          <h3 id="rodape-catalogo">Catálogo</h3>
+          <ul>
+            {categorias.map(({ id, nome }) => <li key={id}><Link to={`${rotas.catalogo}?categoria=${id}`}>{nome}</Link></li>)}
+          </ul>
+        </nav>
+        <div>
+          <h3>Fale com a gente</h3>
+          <ul>
+            <li><a href={marca.whatsapp.url} target="_blank" rel="noopener noreferrer">WhatsApp {marca.whatsapp.numero}</a></li>
+            <li><a href={marca.instagram.url} target="_blank" rel="noopener noreferrer">Instagram {marca.instagram.perfil}</a></li>
+            <li>{marca.localizacao}</li>
+          </ul>
         </div>
       </div>
     </footer>
@@ -133,8 +106,12 @@ export function LandingMama() {
   return (
     <>
       <Hero />
+      <Faixa />
+      <Destaques />
+      <QuemFaz />
       <Ocasioes />
-      <Trabalhos />
+      <ComoPedir />
+      <Contato />
     </>
   );
 }
@@ -146,7 +123,7 @@ export function LayoutMama() {
       <Cabecalho />
       <main id="conteudo" tabIndex={-1}><Outlet /></main>
       <Rodape />
-      <Maysinha />
+      <WhatsAppFlutuante />
       <ScrollRestoration getKey={({ key, pathname }) => (key === 'default' ? pathname : key)} />
     </div>
   );

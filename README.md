@@ -17,29 +17,39 @@ Abra o endereço local que o Vite exibir.
 
 | O que trocar | Arquivo |
 | --- | --- |
-| Marca, contatos, ocasiões (nome e cor) e produtos | `src/conteudo.ts` e `src/bolos-instagram.ts` |
-| Bolos e cores da abertura | `src/hero.tsx` |
-| Página inicial, cabeçalho e rodapé | `src/doceriamama.tsx` |
-| Filtros e busca do catálogo | `src/catalogo.tsx` |
-| Foto ampliada | `src/foto-ampliada.tsx` |
-| Entrada dos bolos pelas laterais | `src/use-entrada-lateral.ts` |
-| Moldura da logo | `src/moldura.tsx` |
-| Fotos, botões e links de contato | `src/componentes.tsx` |
+| Marca, contatos, história da Angélica, ocasiões e produtos | `src/conteudo.ts` e `src/bolos-instagram.ts` |
+| Abertura | `src/hero.tsx` |
+| Ordem da página inicial, faixa de frases, contato e rodapé | `src/doceriamama.tsx` |
+| Barra do topo e menu do celular | `src/cabecalho.tsx` |
+| Bloco da confeiteira | `src/quem-faz.tsx` |
+| Busca e filtro do catálogo | `src/catalogo.tsx` |
+| Abas, grade e foto ampliada do catálogo | `src/galeria.tsx` |
+| Página de cada bolo | `src/bolo.tsx` |
+| Cartões de ocasião | `src/ocasioes.tsx` |
+| Bolos subindo ao rolar a página | `src/use-entrada-vertical.ts` |
+| Atalho do WhatsApp no canto | `src/whatsapp-flutuante.tsx` |
+| Fotos, botões, cartão de bolo e links de contato | `src/componentes.tsx` |
 | Endereços e rotas | `src/caminhos.ts` e `src/roteador.tsx` |
-| Cores, fontes, toldo e peças comuns | `src/estilos.css` |
+| Cores, fontes, vidro e peças comuns | `src/estilos.css` |
 | Visual de cada seção | `src/doceriamama.css` |
 | Logo e fotografias | `assets/` e `src/imagens.ts` |
 
-Para incluir um bolo, coloque a foto em `assets/bolos/` e cadastre o item em `src/bolos-instagram.ts`, com uma das ocasiões de `src/conteudo.ts`. As versões menores em WebP são geradas pelo Vite. O campo `destaque` define a posição na galeria da página inicial; os números 1 e 8 aparecem em tamanho grande.
+Para incluir um bolo, coloque a foto em `assets/bolos/` e cadastre o item em `src/bolos-instagram.ts`, com uma das ocasiões de `src/conteudo.ts`. As versões menores em WebP são geradas pelo Vite. O campo `destaque` define a posição na galeria da página inicial. Mantenha 6 bolos para fechar as fileiras. Se a miniatura cortar o topo de um bolo alto, use o campo `altura`.
 
-A landing fica em `/` e o catálogo em `/catalogo`. O catálogo aceita `categoria`, `busca` e `foto` na URL, então dá para compartilhar uma ocasião ou um bolo específico. O botão "Quero um assim" abre o WhatsApp com o nome do bolo e o link da foto.
+A foto da abertura é ilustrativa e não é um bolo da casa: veio do [Unsplash](https://unsplash.com/pt-br/fotografias/bolo-de-fondant-Rejlvd47WjI), de Ellie Ellien, com licença de uso gratuito. Para trocar, mude `abertura` em `src/imagens.ts`, com uma foto em pé, de fundo escuro e liso, com o bolo na metade de baixo.
+
+O catálogo (`src/galeria.tsx`) foi adaptado do componente [ProjectGalleryLine](https://framer.com/m/ProjectGalleryLine-QrHUnH.js@nX4gTqzJKcsC3gWrRS78), do Framer, com a biblioteca `motion`.
+
+O texto sobre a Angélica é provisório. Quando houver a história de como ela começou, troque a lista `historia` em `src/conteudo.ts`, um item por parágrafo.
+
+A landing fica em `/`, o catálogo em `/catalogo` e cada bolo em `/catalogo/<id>`. O catálogo aceita `categoria` e `busca` na URL; links antigos com `foto` levam à página do bolo. O botão "Quero um assim" abre o WhatsApp com o nome do bolo e o link da página dele.
 
 ## Identidade
 
-- **Moldura:** o contorno da logo, em chocolate com pesponto, emoldura as fotos da abertura.
-- **Toldo:** listras e barrado em ondas abrem cada página, na cor do bolo ou da ocasião.
-- **Cores:** chocolate para texto, cereja para ações, rosa glacê e azul do prato da logo como fundos.
-- **Letras:** Sansita Swashed nos títulos e DM Sans nos textos.
+- **Fundo branco**, com rosa bem claro em dois blocos. A cor fica por conta das fotos.
+- **Cores:** marrom da logo, escurecido, nos textos e no rodapé; rosa do filete da logo, escurecido, nos botões e destaques.
+- **Letras:** Alex Brush, a mesma da logo, nas palavras em destaque; DM Sans no resto.
+- **Vidro fosco** (classe `vidro`) só no que fica por cima de uma foto ou da página rolando.
 
 Os ícones oficiais vieram dos pacotes de marca do [Instagram](https://www.meta.com/brand/resources/instagram/instagram-brand/) e do [WhatsApp](https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/).
 

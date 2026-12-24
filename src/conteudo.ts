@@ -4,23 +4,33 @@ import type { Imagem } from './imagens';
 
 export const marca = {
   nome: 'Doces da Mamá',
-  slogan: 'O principal ingrediente é o amor',
+  slogan: 'O principal ingrediente é\u00a0o\u00a0amor',
   localizacao: 'Grussaí, São João da Barra/RJ',
   whatsapp: { numero: '(22) 99822-9378', url: 'https://wa.me/5522998229378' },
   instagram: { perfil: '@docesdamaysinha', url: 'https://www.instagram.com/docesdamaysinha/' },
 } as const;
 
-/** Cada ocasião tem uma cor, usada na lista da página inicial e na abertura do catálogo. */
-export const categorias = [
-  { id: 'infantil', nome: 'Infantil', cor: '#a5dbe2' },
-  { id: 'florais', nome: 'Florais e vintage', cor: '#f7b3c2' },
-  { id: 'adulto', nome: 'Aniversário adulto', cor: '#fbcf7e' },
-  { id: 'mesversario', nome: 'Mesversário e 1 ano', cor: '#c5d6a4' },
-  { id: 'celebracoes', nome: 'Batizado e casamento', cor: '#f6e3cf' },
-  { id: 'doces', nome: 'Doces e chocolate', cor: '#d3b5e3' },
-] as const;
+/**
+ * Quem confeita. `historia` é um texto provisório, um item por parágrafo:
+ * troque por como ela começou, com as palavras dela.
+ */
+export const confeiteira = {
+  nome: 'Angélica',
+  historia: [
+    'É ela quem confeita os bolos da Doces da Mamá, sempre por encomenda.',
+    'Você conta como vai ser a festa, manda uma foto ou só uma ideia, e a Angélica pensa nas cores, nas flores e no topo que combinam.',
+  ],
+} as const;
 
-export const corDoCatalogo = '#f7b3c2';
+/** Cada ocasião tem um bolo de capa, usado na página inicial. `curto` é o nome na aba do catálogo. */
+export const categorias = [
+  { id: 'infantil', nome: 'Infantil', curto: 'Infantil', capa: 'tematico' },
+  { id: 'florais', nome: 'Florais e vintage', curto: 'Florais', capa: 'rosa-floral-perolas' },
+  { id: 'adulto', nome: 'Aniversário adulto', curto: 'Adulto', capa: 'azul-macarons-dourados' },
+  { id: 'mesversario', nome: 'Mesversário e 1 ano', curto: 'Mesversário', capa: 'mesversario-safari' },
+  { id: 'celebracoes', nome: 'Batizado e casamento', curto: 'Celebrações', capa: 'batizado' },
+  { id: 'doces', nome: 'Doces e chocolate', curto: 'Doces', capa: 'cupcakes-florais-roxos' },
+] as const;
 
 export type CategoriaId = (typeof categorias)[number]['id'];
 
@@ -30,8 +40,10 @@ export type ItemCatalogo = {
   categoria: CategoriaId;
   descricao: string;
   foto: Imagem;
-  /** Posição na galeria da página inicial. Os números 1 e 8 aparecem em tamanho grande. */
+  /** Posição na galeria da página inicial. */
   destaque?: number;
+  /** Recorte da miniatura, de 0 (mostra o topo) a 100 (mostra a base). Use valores baixos em bolos altos. */
+  altura?: number;
 };
 
 export const itensCatalogo: ItemCatalogo[] = [
@@ -40,7 +52,7 @@ export const itensCatalogo: ItemCatalogo[] = [
     descricao: 'Acabamento em rosa com laços vermelhos e cerejas.',
   },
   {
-    id: 'cerejas', nome: 'Bolo branco com cerejas', categoria: 'florais', foto: fotos.capa, destaque: 1,
+    id: 'cerejas', nome: 'Bolo branco com cerejas', categoria: 'florais', foto: fotos.capa,
     descricao: 'Acabamento branco com detalhes de confeitaria e cerejas.',
   },
   {
@@ -56,7 +68,7 @@ export const itensCatalogo: ItemCatalogo[] = [
     descricao: 'Pinceladas de verde, nome em dourado e a idade no topo.',
   },
   {
-    id: 'mesversario', nome: 'Bolo girafinha de dois meses', categoria: 'mesversario', foto: fotos.mesversario, destaque: 10,
+    id: 'mesversario', destaque: 5, nome: 'Bolo girafinha de dois meses', categoria: 'mesversario', foto: fotos.mesversario, altura: 25,
     descricao: 'Um modelo com tema de girafa para celebrar os primeiros meses.',
   },
   {
@@ -64,7 +76,7 @@ export const itensCatalogo: ItemCatalogo[] = [
     descricao: 'Decoração branca com flores e topo de pomba.',
   },
   {
-    id: 'bailarina', nome: 'Bolo bailarina', categoria: 'infantil', foto: fotos.bailarina,
+    id: 'bailarina', nome: 'Bolo bailarina', categoria: 'infantil', foto: fotos.bailarina, altura: 25,
     descricao: 'Acabamento em rosa com bailarina no topo.',
   },
   {

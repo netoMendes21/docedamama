@@ -1,3 +1,4 @@
+import abertura from '../assets/00-abertura-bolo-peonias.jpg';
 import capa from '../assets/01-hero-bolo-branco-cerejas.jpg';
 import floral from '../assets/02-card-floral-orquideas.jpg';
 import aniversario from '../assets/03-card-masculino.jpg';
@@ -13,6 +14,8 @@ export { default as logo } from '../assets/logo-recortada.webp';
 export type Imagem = { src: string; alt: string };
 
 export const fotos = {
+  /** Ilustrativa, do Unsplash: não é um bolo da casa e por isso não entra no catálogo. */
+  abertura: { src: abertura, alt: 'Bolo rosê coberto com suspiros, mirtilos e peônias' },
   capa: { src: capa, alt: 'Bolo branco com confeitos delicados e cerejas frescas' },
   floral: { src: floral, alt: 'Bolo verde e branco decorado com orquídeas brancas' },
   aniversario: { src: aniversario, alt: 'Bolo de aniversário branco e verde com letras douradas' },
@@ -34,7 +37,15 @@ const reduzidas = import.meta.glob<string>(['../assets/{0,1,Captura}*.{jpg,png}'
 
 const versoes = new Map(Object.entries(originais).map(([caminho, src]) => [src, reduzidas[caminho]]));
 
+/** Fotos da abertura e do contato, que ocupam boa parte da tela, ganham também uma versão maior. */
+const amplas = import.meta.glob<string>([
+  '../assets/00-*.jpg',
+  '../assets/bolos/01-adulto-feminino-floral/11-*.jpg',
+], { eager: true, query: { w: '1440', format: 'webp', quality: '78', as: 'srcset' }, import: 'default' });
+
+const versoesAmplas = new Map(Object.entries(amplas).map(([caminho, srcSet]) => [originais[caminho], srcSet]));
+
 /** Versões menores em WebP, geradas pelo Vite a partir da foto original. */
-export function srcSetDaFoto(src: string) {
-  return versoes.get(src);
+export function srcSetDaFoto(src: string, ampla = false) {
+  return [versoes.get(src), ampla && versoesAmplas.get(src)].filter(Boolean).join(', ') || undefined;
 }

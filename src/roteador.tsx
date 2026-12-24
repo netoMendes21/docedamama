@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { createBrowserRouter, Navigate, useLocation } from 'react-router';
 import { rotas } from './caminhos';
+import { Bolo } from './bolo';
 import { Catalogo } from './catalogo';
 import { LinkBotao } from './componentes';
 import { marca } from './conteudo';
@@ -28,8 +29,8 @@ const enderecosAntigos = [
   { path: '/doceriamama/index.html', destino: rotas.inicio },
   { path: '/doceriamama/catalogo', destino: rotas.catalogo },
   { path: '/doceriamama/catalogo/index.html', destino: rotas.catalogo },
-  { path: '/sobre', destino: rotas.inicio, ancora: '#contato' },
-  { path: '/sobre.html', destino: rotas.inicio, ancora: '#contato' },
+  { path: '/sobre', destino: rotas.inicio, ancora: '#quem-faz' },
+  { path: '/sobre.html', destino: rotas.inicio, ancora: '#quem-faz' },
   { path: '/ocasioes', destino: rotas.catalogo },
   { path: '/ocasioes.html', destino: rotas.catalogo },
 ];
@@ -54,17 +55,16 @@ export const roteador = createBrowserRouter([
           </Pagina>
         ),
       },
+      { path: `${rotas.catalogo}/:id`, element: <Bolo /> },
       ...enderecosAntigos.map(({ path, ...destino }) => ({ path, element: <Redirecionar {...destino} /> })),
       {
         path: '*',
         element: (
           <Pagina titulo="Página não encontrada" descricao="Página não encontrada.">
-            <section className="abertura toldo">
-              <div className="wrap">
-                <h1>Página não encontrada</h1>
-                <p>O endereço mudou ou foi digitado errado.</p>
-                <LinkBotao to={rotas.catalogo}>Ver o catálogo</LinkBotao>
-              </div>
+            <section className="wrap catalogo-abertura">
+              <h1>Página não encontrada</h1>
+              <p>O endereço mudou ou foi digitado errado.</p>
+              <LinkBotao to={rotas.catalogo}>Ver o catálogo</LinkBotao>
             </section>
           </Pagina>
         ),
